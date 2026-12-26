@@ -73,6 +73,13 @@ If everything went well, melonDS.app should now be in the `build` directory.
 If you want an app bundle that can be distributed to other computers without needing to install dependencies through Homebrew, you can additionally run `
 ../tools/mac-libs.rb .` after the build is completed, or add `-DMACOS_BUNDLE_LIBS=ON` to the first CMake command.
 
+### macOS 10.13 High Sierra (MacPorts)
+To build on macOS 10.13 High Sierra with MacPorts (`clang-16`, `libc++`, `Qt5`):
+
+1. Install prerequisites: `./install_prereqs_high_sierra.sh`
+2. Configure and build: `./build_high_sierra.sh`
+   *(Optional: pass `-DMACOS_BUNDLE_LIBS=ON` or run `../tools/mac-libs.rb .` inside `build` to bundle dylibs.)*
+
 ## Nix (macOS/Linux)
 
 melonDS provides a Nix flake with support for both macOS and Linux. The [Nix package manager](https://nixos.org) needs to be installed to use it.
