@@ -78,9 +78,8 @@ To build on macOS 10.13 High Sierra with MacPorts (`clang-16`, `libc++`, `Qt5`):
 
 1. Install prerequisites: `./install_prereqs_high_sierra.sh`
 2. Configure and build: `./build_high_sierra.sh`
-3. *(Optional — Standalone `.app` Packaging)*: If publishing a self-contained `.app` bundle for Macs without MacPorts installed, install `qt5-qttools` and `dylibbundler` (`sudo port install -N qt5-qttools dylibbundler`), then run:
+3. *(Optional — Standalone `.app` Packaging)*: If publishing a self-contained `.app` bundle for Macs without MacPorts installed, install `qt5-qttools` (`sudo port install -N qt5-qttools`), then run:
    - `/opt/local/libexec/qt5/bin/macdeployqt build/melonDS.app -always-overwrite`
-   - `dylibbundler -od -b -x build/melonDS.app/Contents/MacOS/melonDS -d build/melonDS.app/Contents/libs/ -p @executable_path/../libs/ -s /opt/local/lib -s /opt/local/libexec/llvm-16/lib/libc++`
    - `codesign --force --deep --sign - build/melonDS.app`
 
 ## Nix (macOS/Linux)
